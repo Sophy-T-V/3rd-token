@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3th Token</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="blobs"><span></span><span></span><span></span></div>
+  <button id="themeBtn" class="theme-btn" aria-label="Toggle dark / light mode">🌙</button>
+  <div id="toast" class="toast"></div>
+
+  <!-- ============ LOADING ============ -->
+  <section id="loading" class="page loading">
+    <div class="loader-birds">
+      <div class="mini t-parrot" id="lb1"></div>
+      <div class="mini t-maina" id="lb2"></div>
+      <div class="mini t-dove" id="lb3"></div>
+    </div>
+    <h1 class="logo big"><span class="n">3<sup>th</sup></span> Token</h1>
+    <div class="bar"><i id="barFill"></i></div>
+    <p id="loadMsg" class="muted">Shuffling tokens…</p>
+  </section>
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="page hidden">
+    <h1 class="logo"><span class="n">3<sup>th</sup></span> Token</h1>
+    <p class="tagline">Collect three. Pass the rest. Be the first to shout <b>DONE!</b></p>
+
+    <div class="glass form">
+      <label class="field">
+        <span class="ico">👤</span>
+        <input id="nameInput" placeholder="Your name" maxlength="12" autocomplete="off" />
+      </label>
+
+      <button id="createBtn" class="btn btn-primary">✨ Create room</button>
+
+      <div class="or"><span>or join a friend</span></div>
+
+      <div class="join-row">
+        <label class="field">
+          <span class="ico">🔢</span>
+          <input id="codeInput" placeholder="4-digit code" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" />
+        </label>
+        <button id="joinBtn" class="btn btn-accent">Join</button>
+      </div>
+      <p id="homeError" class="error"></p>
+    </div>
+
+    <details class="glass how">
+      <summary>📖 How to play</summary>
+      <ol>
+        <li>3 players join a room. Everyone picks 3 mystery tokens, one by one.</li>
+        <li>On your turn, pass one token to the next player — your choice.</li>
+        <li>Get <b>3 matching birds</b> and smash <b>DONE!</b> — but only after one full round of passing.</li>
+        <li>1st &amp; 2nd to finish win. The last one loses!</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- ============ LOBBY ============ -->
+  <section id="lobby" class="page hidden">
+    <h1 class="logo small"><span class="n">3<sup>th</sup></span> Token</h1>
+    <div class="glass lobby-card">
+      <p class="muted">Room code</p>
+      <div id="codeBoxes" class="code-boxes"></div>
+      <button id="copyBtn" class="btn btn-ghost">📋 Copy code</button>
+      <div id="lobbyPlayers" class="players"></div>
+      <button id="startBtn" class="btn btn-primary">🚀 Start game</button>
+      <p id="lobbyMsg" class="pill"></p>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="game" class="page hidden">
+    <h1 class="logo small"><span class="n">3<sup>th</sup></span> Token</h1>
+    <div id="gamePlayers" class="players"></div>
+    <p id="status" class="pill big-pill"></p>
+
+    <div id="poolWrap" class="glass zone">
+      <h3>Pick a mystery token</h3>
+      <div id="pool" class="cards"></div>
+    </div>
+
+    <div class="glass zone">
+      <h3 id="handTitle">Your tokens</h3>
+      <div id="hand" class="cards"></div>
+      <button id="passBtn" class="btn btn-primary pass-btn">Pass token ➜</button>
+    </div>
+
+    <div id="doneZone" class="done-zone">
+      <div class="rot">
+        <div id="rotBar" class="rot-bar"><i></i></div>
+        <span id="rotText"></span>
+      </div>
+      <button id="doneBtn" class="done-btn" disabled>
+        <span class="main">⚡ DONE! ⚡</span>
+        <span class="sub" id="doneSub"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="result" class="page hidden">
+    <h1 class="logo small"><span class="n">3<sup>th</sup></span> Token</h1>
+    <h2 id="resTitle" class="res-title"></h2>
+    <p id="resSub" class="muted"></p>
+    <div id="podium" class="podium"></div>
+    <div class="res-actions">
+      <button id="againBtn" class="btn btn-primary">🔄 Play again</button>
+      <button id="leaveBtn" class="btn btn-ghost">🏠 Leave room</button>
+    </div>
+    <p id="againMsg" class="pill"></p>
+  </section>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="config.js"></script>
+  <script src="birds.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
