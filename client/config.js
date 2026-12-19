@@ -1,2 +1,2 @@
-// Change this to your Render URL after deploying the backend
-const SERVER_URL = 'http://localhost:3000';
+
+const SERVER_URL = 'https://threeth-token.onrender.com';

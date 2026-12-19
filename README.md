@@ -1,4 +1,4 @@
-# 3th Token
+# 3rd Token
 
 A 3-player bird token passing game. Node + Socket.IO backend, plain HTML/CSS/JS frontend.
 

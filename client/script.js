@@ -186,7 +186,7 @@ function renderGame() {
   state.pool.forEach((available, i) => {
     const d = document.createElement('div');
     d.className = 'token back' + (available ? (myTurn ? ' pickable' : ' off') : ' gone');
-    d.innerHTML = `?<small>3th</small>`;
+    d.innerHTML = `?<small>3rd</small>`;
     d.onclick = () => { if (available && myTurn) socket.emit('pickToken', i); };
     $('pool').appendChild(d);
   });
